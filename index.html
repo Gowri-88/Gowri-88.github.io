@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Gowri Krishna — Data Analyst</title>
+<title>Gowri Krishna — Product Analyst</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -28,7 +28,6 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
 
-  /* ─── NOISE TEXTURE ─── */
   body {
     background: var(--bg);
     color: var(--text);
@@ -50,7 +49,6 @@
     z-index: 0;
   }
 
-  /* ─── CUSTOM CURSOR ─── */
   #cursor {
     width: 8px; height: 8px;
     background: var(--accent);
@@ -78,10 +76,8 @@
 
   a { color: inherit; text-decoration: none; }
 
-  /* ─── LAYOUT ─── */
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
 
-  /* ─── NAV ─── */
   nav {
     border-bottom: 1px solid var(--border);
     padding: 1.1rem 0;
@@ -91,323 +87,165 @@
     z-index: 100;
   }
   .nav-inner {
-    max-width: 720px; margin: 0 auto; padding: 0 1.5rem;
+    max-width: 760px; margin: 0 auto; padding: 0 1.5rem;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .nav-name {
-    font-family: var(--serif);
-    font-size: 15px; font-weight: 400;
-    color: var(--text);
-  }
+  .nav-name { font-family: var(--serif); font-size: 15px; font-weight: 400; color: var(--text); }
   .nav-links { display: flex; gap: 1.8rem; }
   .nav-links a {
     font-size: 13px; color: var(--muted);
     font-family: var(--sans); font-weight: 400;
-    transition: color .15s;
-    position: relative;
+    transition: color .15s; position: relative;
   }
   .nav-links a::after {
-    content: '';
-    position: absolute; bottom: -4px; left: 0; right: 0;
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
     height: 1px; background: var(--accent);
-    transform: scaleX(0);
-    transition: transform .2s;
+    transform: scaleX(0); transition: transform .2s;
   }
   .nav-links a.active { color: var(--accent); }
   .nav-links a.active::after { transform: scaleX(1); }
   .nav-links a:hover { color: var(--text); }
 
-  /* ─── SECTIONS ─── */
   section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
   section:last-of-type { border-bottom: none; }
 
-  /* ─── SCROLL REVEAL ─── */
   .reveal {
-    opacity: 0;
-    transform: translateY(22px);
+    opacity: 0; transform: translateY(22px);
     transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
   }
   .reveal.visible { opacity: 1; transform: none; }
 
-  /* ─── INTRO ─── */
   #intro { padding: 5.5rem 0 4.5rem; }
-
   .intro-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: .12em;
-    margin-bottom: 1rem;
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: .12em; margin-bottom: 1rem;
     display: flex; align-items: center; gap: .6rem;
   }
-  .intro-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 20px; height: 1px;
-    background: var(--accent);
-  }
-
+  .intro-eyebrow::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--accent); }
   .intro-name {
-    font-family: var(--serif);
-    font-size: clamp(2.2rem, 5.5vw, 3rem);
-    font-weight: 400; line-height: 1.12;
-    margin-bottom: .4rem;
-    letter-spacing: -.015em;
-    color: var(--text);
+    font-family: var(--serif); font-size: clamp(2.2rem, 5.5vw, 3rem);
+    font-weight: 400; line-height: 1.12; margin-bottom: .4rem;
+    letter-spacing: -.015em; color: var(--text);
   }
-  .intro-title {
-    font-size: 14px; color: var(--muted);
-    font-weight: 400; margin-bottom: 1.8rem;
-    font-family: var(--mono);
-  }
-  .intro-bio {
-    font-size: 15px; color: var(--muted);
-    max-width: 560px; line-height: 1.9;
-    margin-bottom: 2.2rem; font-weight: 300;
-  }
+  .intro-title { font-size: 14px; color: var(--muted); font-weight: 400; margin-bottom: 1.8rem; font-family: var(--mono); }
+  .intro-bio { font-size: 15px; color: var(--muted); max-width: 590px; line-height: 1.9; margin-bottom: 2.2rem; font-weight: 300; }
   .intro-bio strong { color: var(--accent2); font-weight: 400; }
   .intro-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
   .intro-link {
-    font-family: var(--mono); font-size: 12px;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border2);
-    padding-bottom: 2px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border-bottom: 1px solid var(--border2); padding-bottom: 2px;
     transition: color .15s, border-color .15s;
   }
   .intro-link:hover { color: var(--accent); border-color: var(--accent); }
 
-  /* ─── SECTION HEADINGS ─── */
   .section-title {
-    font-family: var(--serif); font-size: 1.1rem;
-    font-weight: 400; margin-bottom: 2rem;
-    color: var(--text);
+    font-family: var(--serif); font-size: 1.1rem; font-weight: 400;
+    margin-bottom: 2rem; color: var(--text);
     display: flex; align-items: center; gap: .8rem;
   }
-  .section-title::after {
-    content: '';
-    flex: 1; height: 1px;
-    background: linear-gradient(90deg, var(--border2), transparent);
-  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); }
 
-  /* ─── ABOUT ─── */
-  #about > .wrap > p {
-    font-size: 14px; color: var(--muted);
-    line-height: 1.9; margin-bottom: 2rem;
-    font-weight: 300; max-width: 580px;
-  }
+  #about > .wrap > p { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; font-weight: 300; max-width: 590px; }
 
-  /* ─── SKILLS ─── */
   .skills-rows { display: flex; flex-direction: column; gap: 1rem; }
   .skill-row {
     display: flex; gap: 1rem; align-items: baseline;
-    padding: .65rem .9rem;
-    border: 1px solid transparent;
-    border-radius: 3px;
+    padding: .65rem .9rem; border: 1px solid transparent; border-radius: 3px;
     transition: border-color .2s, background .2s;
   }
-  .skill-row:hover {
-    border-color: var(--border2);
-    background: var(--surface);
-  }
-  .skill-cat {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--accent); min-width: 130px; flex-shrink: 0;
-    letter-spacing: .05em;
-  }
-  .skill-vals {
-    font-size: 13px; color: var(--muted);
-    font-weight: 300; line-height: 1.6;
-  }
+  .skill-row:hover { border-color: var(--border2); background: var(--surface); }
+  .skill-cat { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 150px; flex-shrink: 0; letter-spacing: .05em; }
+  .skill-vals { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
 
-  /* ─── PROJECTS ─── */
   .projects-list { display: flex; flex-direction: column; gap: 2.5rem; }
-
   .project {
-    padding: 1.75rem;
-    border: 1px solid var(--border);
-    border-radius: 5px;
+    padding: 1.9rem; border: 1px solid var(--border); border-radius: 5px;
     background: var(--surface);
     transition: border-color .25s, box-shadow .25s, transform .25s;
     position: relative; overflow: hidden;
   }
   .project::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 1px;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0;
-    transition: opacity .25s;
+    opacity: 0; transition: opacity .25s;
   }
-  .project:hover {
-    border-color: var(--border2);
-    box-shadow: var(--glow);
-    transform: translateY(-2px);
-  }
+  .project:hover { border-color: var(--border2); box-shadow: var(--glow); transform: translateY(-2px); }
   .project:hover::before { opacity: 1; }
 
-  .project-meta {
-    display: flex; align-items: center; gap: 1rem;
-    margin-bottom: .75rem; flex-wrap: wrap;
-  }
-  .project-num {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--accent); opacity: .7;
-  }
+  .project-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
+  .project-kind { font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: .8; letter-spacing: .05em; }
   .project-tags { display: flex; gap: .4rem; flex-wrap: wrap; }
   .tag {
-    font-family: var(--mono); font-size: 10px;
-    color: var(--muted);
-    border: 1px solid var(--border2);
-    background: var(--surface2);
-    padding: .15rem .55rem; border-radius: 2px;
-    letter-spacing: .05em;
+    font-family: var(--mono); font-size: 10px; color: var(--muted);
+    border: 1px solid var(--border2); background: var(--surface2);
+    padding: .15rem .55rem; border-radius: 2px; letter-spacing: .05em;
     transition: color .15s, border-color .15s;
   }
   .project:hover .tag { color: var(--accent); border-color: rgba(212,168,67,.25); }
 
-  .project-title {
-    font-family: var(--serif); font-size: 1.2rem;
-    font-weight: 400; margin-bottom: .65rem;
-    line-height: 1.3; color: var(--text);
-    transition: color .2s;
-  }
+  .project-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; margin-bottom: .65rem; line-height: 1.3; color: var(--text); transition: color .2s; }
   .project:hover .project-title { color: var(--accent2); }
 
-  .project-desc {
-    font-size: 14px; color: var(--muted);
-    line-height: 1.9; margin-bottom: 1.2rem;
-    max-width: 600px; font-weight: 300;
-  }
-  .project-findings {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-    gap: .6rem; margin-bottom: 1.2rem;
-  }
-  .finding {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: .8rem .9rem;
-    transition: border-color .2s;
-  }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 1.3rem; max-width: 620px; font-weight: 300; }
+
+  .project-findings { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: .6rem; margin-bottom: 1.3rem; }
+  .finding { background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; padding: .8rem .9rem; transition: border-color .2s; }
   .project:hover .finding { border-color: var(--border2); }
+  .finding-val { font-family: var(--serif); font-size: 1.25rem; color: var(--accent); line-height: 1.2; margin-bottom: .3rem; font-weight: 400; }
+  .finding-label { font-size: 11px; color: var(--faint); line-height: 1.5; font-weight: 300; }
 
-  .finding-val {
-    font-family: var(--serif); font-size: 1.4rem;
-    color: var(--accent); line-height: 1;
-    margin-bottom: .3rem; font-weight: 400;
-  }
-  .finding-label {
-    font-size: 11px; color: var(--faint);
-    line-height: 1.5; font-weight: 300;
-  }
-  .project-bottom {
-    display: flex; align-items: flex-start;
-    justify-content: space-between; gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .project-note {
-    font-size: 13px; color: var(--muted);
-    line-height: 1.75; max-width: 500px; font-weight: 300;
-  }
-  .project-note strong { color: var(--text); font-weight: 400; }
-  .github-link {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--muted);
-    border: 1px solid var(--border2);
-    padding: .3rem .7rem;
-    border-radius: 2px;
-    white-space: nowrap;
-    transition: color .15s, border-color .15s, background .15s;
-    flex-shrink: 0;
-  }
-  .github-link:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+  /* Decision block — the signature element: every case study ends on the call actually made */
+  .project-decision {
+    display: flex; gap: .9rem; align-items: flex-start;
+    padding: 1rem 1.1rem; margin-bottom: 1.3rem;
     background: var(--accent-dim);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 3px 3px 0;
+  }
+  .project-decision .dlabel {
+    font-family: var(--mono); font-size: 10px; color: var(--accent);
+    letter-spacing: .08em; flex-shrink: 0; padding-top: .15rem; min-width: 60px;
+  }
+  .project-decision p {
+    font-family: var(--serif); font-style: italic; font-size: 14px;
+    color: var(--text); line-height: 1.75; font-weight: 400;
   }
 
-  /* ─── EXPERIENCE ─── */
-  .exp-item {
-    margin-bottom: 2.2rem;
-    padding-left: 1.1rem;
-    border-left: 1px solid var(--border);
-    transition: border-color .2s;
+  .project-bottom { display: flex; align-items: center; justify-content: flex-end; gap: .7rem; flex-wrap: wrap; }
+  .proj-link {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    border: 1px solid var(--border2); padding: .3rem .7rem; border-radius: 2px;
+    white-space: nowrap; transition: color .15s, border-color .15s, background .15s; flex-shrink: 0;
   }
+  .proj-link:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+  .exp-item { margin-bottom: 2.2rem; padding-left: 1.1rem; border-left: 1px solid var(--border); transition: border-color .2s; }
   .exp-item:hover { border-color: var(--accent); }
   .exp-item:last-child { margin-bottom: 0; }
-  .exp-header {
-    display: flex; justify-content: space-between;
-    align-items: baseline; flex-wrap: wrap; gap: .5rem;
-    margin-bottom: .2rem;
-  }
-  .exp-role {
-    font-family: var(--serif); font-size: 1rem;
-    font-weight: 400; color: var(--text);
-  }
-  .exp-date {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--accent); opacity: .7;
-  }
-  .exp-org {
-    font-size: 13px; color: var(--muted); margin-bottom: .8rem;
-  }
+  .exp-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .2rem; }
+  .exp-role { font-family: var(--serif); font-size: 1rem; font-weight: 400; color: var(--text); }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: .7; }
+  .exp-org { font-size: 13px; color: var(--muted); margin-bottom: .8rem; }
   .exp-bullets { list-style: none; }
-  .exp-bullets li {
-    font-size: 13px; color: var(--muted); line-height: 1.85;
-    padding-left: 1rem; position: relative; font-weight: 300;
-  }
-  .exp-bullets li::before {
-    content: '›';
-    position: absolute; left: 0;
-    color: var(--accent); opacity: .6;
-  }
+  .exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.85; padding-left: 1rem; position: relative; font-weight: 300; }
+  .exp-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent); opacity: .6; }
 
-  /* ─── CONTACT ─── */
   #contact { padding: 3.5rem 0; }
-  .contact-bio {
-    font-size: 14px; color: var(--muted);
-    max-width: 480px; line-height: 1.9;
-    margin-bottom: 1.8rem; font-weight: 300;
-  }
+  .contact-bio { font-size: 14px; color: var(--muted); max-width: 480px; line-height: 1.9; margin-bottom: 1.8rem; font-weight: 300; }
   .contact-grid { display: flex; flex-direction: column; gap: .6rem; }
   .contact-row {
-    display: flex; gap: 1.2rem; align-items: center;
-    padding: .6rem .8rem;
-    border: 1px solid transparent; border-radius: 3px;
-    transition: border-color .2s, background .2s;
+    display: flex; gap: 1.2rem; align-items: center; padding: .6rem .8rem;
+    border: 1px solid transparent; border-radius: 3px; transition: border-color .2s, background .2s;
   }
-  .contact-row:hover {
-    border-color: var(--border2);
-    background: var(--surface);
-  }
-  .contact-label {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--accent); min-width: 70px; opacity: .7;
-  }
-  .contact-val {
-    font-size: 13px; color: var(--muted);
-    transition: color .15s;
-  }
+  .contact-row:hover { border-color: var(--border2); background: var(--surface); }
+  .contact-label { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 70px; opacity: .7; }
+  .contact-val { font-size: 13px; color: var(--muted); transition: color .15s; }
   .contact-row:hover .contact-val { color: var(--text); }
 
-  /* ─── FOOTER ─── */
-  footer {
-    padding: 1.5rem 0;
-    font-family: var(--mono); font-size: 11px;
-    color: var(--faint); text-align: center;
-    position: relative; z-index: 1;
-  }
+  footer { padding: 1.5rem 0; font-family: var(--mono); font-size: 11px; color: var(--faint); text-align: center; position: relative; z-index: 1; }
 
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: none; }
-  }
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0; }
-  }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
   #intro .intro-eyebrow { animation: fadeSlideUp .5s ease both; }
   #intro .intro-name    { animation: fadeSlideUp .55s .06s ease both; }
@@ -415,25 +253,22 @@
   #intro .intro-bio     { animation: fadeSlideUp .55s .18s ease both; }
   #intro .intro-links   { animation: fadeSlideUp .55s .24s ease both; }
 
-  .cursor-blink {
-    display: inline-block;
-    width: 2px; height: 1.1em;
-    background: var(--accent);
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    animation: blink 1.1s step-end infinite;
-  }
+  .cursor-blink { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 2px; vertical-align: text-bottom; animation: blink 1.1s step-end infinite; }
 
-  /* ─── RESPONSIVE ─── */
   @media (max-width: 600px) {
     .nav-links { gap: 1rem; }
     .skill-row { flex-direction: column; gap: .2rem; }
     .skill-cat { min-width: unset; }
     .project-findings { grid-template-columns: 1fr 1fr; }
     .exp-header { flex-direction: column; gap: .1rem; }
+    .project-decision { flex-direction: column; gap: .3rem; }
     #cursor, #cursor-ring { display: none; }
     body { cursor: auto; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  a:focus-visible, .nav-links a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -446,7 +281,7 @@
     <span class="nav-name">Gowri Krishna</span>
     <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Case Studies</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
@@ -456,20 +291,21 @@
 <!-- INTRO -->
 <section id="intro">
   <div class="wrap">
-    <div class="intro-eyebrow">Data Analyst</div>
+    <div class="intro-eyebrow">Product Analyst</div>
     <h1 class="intro-name">Gowri Krishna<span class="cursor-blink"></span></h1>
-    <p class="intro-title">SQL · Power BI · Python · Analytics</p>
+    <p class="intro-title">Funnel Analysis · Experimentation · Product Metrics · SQL</p>
     <p class="intro-bio">
-      I work with SQL, Power BI, and Python to analyse data and support business decisions.
-      My projects cover e-commerce funnel analysis, A/B testing, customer lifetime value,
-      and fraud risk — each built end-to-end from raw data to a recommendation.
-       <strong>Open to full-time roles.</strong>
+      I find the exact moment a product loses people, and figure out why. That's meant
+      shipping a product solo end to end, stress-testing my own findings until a signal
+      that looked real held up or didn't, and turning funnel data into a specific
+      recommendation more than once. I work in SQL, Mixpanel, and BigQuery, and think in
+      funnels, experiments, and trade-offs. <strong>Open to Product roles.</strong>
     </p>
     <div class="intro-links">
+      <a class="intro-link" href="https://surf-music-932.notion.site/Gowri-Krishna-Product-Portfolio-3b7a06cfea80806387acd792d78c615b" target="_blank">Case Studies (Notion) ↗</a>
       <a class="intro-link" href="https://github.com/Gowri-88" target="_blank">GitHub ↗</a>
       <a class="intro-link" href="https://linkedin.com/in/gowri-krishna-60a7ba368" target="_blank">LinkedIn ↗</a>
       <a class="intro-link" href="mailto:gowri.krishna448@gmail.com">gowri.krishna448@gmail.com</a>
-      <a class="intro-link" href="tel:+919778349033">+91 97783 49033</a>
     </div>
   </div>
 </section>
@@ -478,218 +314,163 @@
 <section id="about">
   <div class="wrap">
     <h2 class="section-title">About</h2>
-
-    <p class="reveal" style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:2rem;font-weight:300;max-width:580px;">
-      B.Tech Computer Science graduate from College of Engineering Kallooppara (2025).
-      I spent the past year building analytics projects from scratch — writing the SQL,
-      building the dashboards, and documenting findings clearly enough that a non-technical
-      stakeholder could act on them. I did a three-month data analyst internship at a
-      CDAC-affiliated centre where I built Power BI dashboards and automated reporting in Excel.
+    <p class="reveal">
+      B.Tech Computer Science graduate (2025).
+      Over the past year I've run four end-to-end analytics case studies covering
+      B2B SaaS conversion, marketplace trust, and e-commerce checkout funnels — and
+      shipped one AI-powered product solo, from problem scoping through instrumentation
+      to a live user base. Each one ends the same way: not just a chart, but a specific
+      call on what to build or test next, and what trade-off that call accepts.
     </p>
 
     <div class="skills-rows">
       <div class="skill-row reveal">
-        <span class="skill-cat">SQL</span>
-        <span class="skill-vals">MySQL · CTEs · window functions · feature engineering</span>
+        <span class="skill-cat">Product Analytics</span>
+        <span class="skill-vals">Funnel Analysis · User Segmentation · Activation & Retention · Event Instrumentation</span>
       </div>
       <div class="skill-row reveal">
-        <span class="skill-cat">Visualisation</span>
-        <span class="skill-vals">Power BI · DAX · KPI dashboards · Power Query</span>
+        <span class="skill-cat">Experimentation</span>
+        <span class="skill-vals">A/B Testing · Hypothesis Testing · Experiment Design · Guardrail Metrics</span>
       </div>
       <div class="skill-row reveal">
-        <span class="skill-cat">Python</span>
-        <span class="skill-vals">Pandas · NumPy · Scipy · Statsmodels · Seaborn</span>
-      </div>
-      <div class="skill-row reveal">
-        <span class="skill-cat">Analytics</span>
-        <span class="skill-vals">Funnel analysis · A/B testing · cohort analysis · RFM · CLV</span>
+        <span class="skill-cat">Data Analysis</span>
+        <span class="skill-vals">SQL (CTEs, Window Functions) · Python (Pandas, NumPy) · Excel</span>
       </div>
       <div class="skill-row reveal">
         <span class="skill-cat">Tools</span>
-        <span class="skill-vals">Git · GitHub · Jupyter · VS Code · Excel</span>
+        <span class="skill-vals">Mixpanel · BigQuery · Power BI · Figma · Notion</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- PROJECTS / CASE STUDIES -->
 <section id="projects">
   <div class="wrap">
-    <h2 class="section-title">Projects</h2>
+    <h2 class="section-title">Case Studies</h2>
     <div class="projects-list">
 
-      <!-- 1 -->
+      <!-- Greenlit -->
       <div class="project reveal">
         <div class="project-meta">
-          <span class="project-num">01</span>
+          <span class="project-kind">0-to-1 Product</span>
           <div class="project-tags">
-            <span class="tag">SQL</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Python</span>
+            <span class="tag">AI-Assisted Dev</span>
+            <span class="tag">Mixpanel</span>
           </div>
         </div>
-        <h3 class="project-title">E-Commerce Funnel &amp; Revenue Analytics</h3>
+        <h3 class="project-title">Greenlit — AI Resume-Fit Analyzer</h3>
         <p class="project-desc">
-          Analysed 1.2M+ user events across 284K users to find where customers drop off,
-          which marketing channels are worth the spend, and whether anyone comes back after
-          their first purchase. Built using SQL CTEs and window functions; results in a
-          5-page Power BI dashboard.
+          Job seekers can't tell if they're actually a fit for a role before applying —
+          keyword-matching tools check vocabulary, not qualification. I scoped, built, and
+          shipped a resume-fit analyzer solo, using AI-assisted development, and instrumented
+          its analytics from zero since no tracking infrastructure existed to begin with.
         </p>
         <div class="project-findings">
-          <div class="finding">
-            <div class="finding-val" data-count="93.6" data-suffix="%">93.6%</div>
-            <div class="finding-label">drop-off from visit to purchase</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val">81×</div>
-            <div class="finding-label">ROAS from email vs $24K zero-return display spend</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val" data-count="95.3" data-suffix="%">95.3%</div>
-            <div class="finding-label">of customers bought only once</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val" data-count="76.8" data-suffix="%">76.8%</div>
-            <div class="finding-label">cart abandonment rate</div>
-          </div>
+          <div class="finding"><div class="finding-val">14-event</div><div class="finding-label">Mixpanel taxonomy, instrumented from scratch</div></div>
+          <div class="finding"><div class="finding-val">68.75%</div><div class="finding-label">activation rate, visit → submission (initial cohort)</div></div>
+          <div class="finding"><div class="finding-val">1 bug</div><div class="finding-label">mobile PDF-parsing issue: root-caused &amp; fixed</div></div>
+          <div class="finding"><div class="finding-val">No-code → GH/Vercel</div><div class="finding-label">migrated to remove a shipping bottleneck</div></div>
+        </div>
+        <div class="project-decision">
+          <span class="dlabel">DECISION</span>
+          <p>Separated "evidence gaps" from "capability gaps" as a scoring principle — so the tool explains why it thinks something's missing, instead of just penalizing missing keywords.</p>
         </div>
         <div class="project-bottom">
-          <p class="project-note">
-            <strong>Recommendation:</strong> Abandoned-cart email sequence (1hr / 24hr / 72hr)
-            and move display budget to email where the return is measurable.
-          </p>
-          <a class="github-link" href="https://github.com/Gowri-88/ecommerce-funnel-analytics" target="_blank">View on GitHub ↗</a>
+          <a class="proj-link" href="https://surf-music-932.notion.site/Gowri-Krishna-Product-Portfolio-3b7a06cfea80806387acd792d78c615b" target="_blank">Read the PRD ↗</a>
         </div>
       </div>
 
-      <!-- 2 -->
+      <!-- LaneAPI -->
       <div class="project reveal">
         <div class="project-meta">
-          <span class="project-num">02</span>
+          <span class="project-kind">Product Analytics</span>
           <div class="project-tags">
             <span class="tag">SQL</span>
             <span class="tag">Python</span>
-            <span class="tag">Power BI</span>
+            <span class="tag">Experiment Design</span>
           </div>
         </div>
-        <h3 class="project-title">A/B Testing &amp; Checkout Experimentation</h3>
+        <h3 class="project-title">Signup-to-Upgrade — B2B SaaS Conversion (LaneAPI)</h3>
         <p class="project-desc">
-          Designed and analysed a four-variant experiment on 50K checkout sessions — testing
-          a simplified flow, free shipping threshold, and trust elements. Used Z-tests,
-          confidence intervals, and sample ratio mismatch checks to validate results and
-          produce a deployment decision.
+          A PLG SaaS product wants to know which behaviors actually predict free-to-paid
+          conversion, and what's worth building first given a real team can't build
+          everything. Analyzed 6,000 free-signup journeys to separate the real signals
+          from the ones that only look real.
         </p>
         <div class="project-findings">
-          <div class="finding">
-            <div class="finding-val">+30.4%</div>
-            <div class="finding-label">conversion uplift for winning variant, p &lt; 0.001</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val">$1.41M</div>
-            <div class="finding-label">projected annual revenue uplift</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val" data-count="99.9" data-suffix="%">99.9%</div>
-            <div class="finding-label">statistical confidence, stable across all 4 weeks</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val" data-count="55" data-suffix="%">55%</div>
-            <div class="finding-label">of traffic is mobile — still the biggest conversion gap</div>
-          </div>
+          <div class="finding"><div class="finding-val">23.4%</div><div class="finding-label">overall free-to-paid conversion rate</div></div>
+          <div class="finding"><div class="finding-val">14.3% → 31.0%</div><div class="finding-label">conversion after hitting the plan limit</div></div>
+          <div class="finding"><div class="finding-val">18% → 31%</div><div class="finding-label">conversion with teammate invites / integrations</div></div>
+          <div class="finding"><div class="finding-val">1 signal</div><div class="finding-label">misleading correlation caught before it misdirected CS</div></div>
+        </div>
+        <div class="project-decision">
+          <span class="dlabel">DECISION</span>
+          <p>Support-ticket volume looked like purchase intent — the effect mostly disappeared once company size was controlled for. Reframed one "increase conversion" ask into two separate problems: activation and monetization.</p>
         </div>
         <div class="project-bottom">
-          <p class="project-note">
-            <strong>Decision:</strong> Ship free shipping variant to 100% of users.
-            Next test: mobile-specific checkout with one-tap payment options.
-          </p>
-          <a class="github-link" href="https://github.com/Gowri-88/checkout-ab-testing-experimentation-analytics" target="_blank">View on GitHub ↗</a>
+          <a class="proj-link" href="https://github.com/Gowri-88/laneapi-free-to-paid-conversion-B2B-saas-" target="_blank">View on GitHub ↗</a>
         </div>
       </div>
 
-      <!-- 3 -->
+      <!-- WorkIndia -->
       <div class="project reveal">
         <div class="project-meta">
-          <span class="project-num">03</span>
+          <span class="project-kind">Feature Strategy</span>
           <div class="project-tags">
-            <span class="tag">SQL</span>
-            <span class="tag">Excel</span>
-            <span class="tag">Power BI</span>
+            <span class="tag">Root-Cause Analysis</span>
+            <span class="tag">Prioritization</span>
           </div>
         </div>
-        <h3 class="project-title">Customer Lifetime Value &amp; Churn Analytics</h3>
+        <h3 class="project-title">Employer Trust — Blue-Collar Hiring Marketplace (WorkIndia)</h3>
         <p class="project-desc">
-          Built on the IBM Telco Churn dataset (7K real customers). Computed CLV using SQL,
-          segmented customers into value tiers with NTILE, quantified revenue at risk from
-          churned customers, and modelled the return on retention spend in Excel across
-          three scenarios.
+          Public employer reviews pointed to unreachable candidates and unclear credits as
+          recurring complaints. With no internal data access, I used review patterns to
+          form and test a hypothesis: the problem isn't a lack of candidate signals — it's
+          whether the existing ones actually predict who's worth an unlock.
         </p>
         <div class="project-findings">
-          <div class="finding">
-            <div class="finding-val">₹16.1M</div>
-            <div class="finding-label">total portfolio CLV across 7K customers</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val">₹2.86M</div>
-            <div class="finding-label">CLV already lost to churned customers</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val" data-count="63" data-suffix="%">63%</div>
-            <div class="finding-label">of portfolio value in the top customer tier</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val">₹213K</div>
-            <div class="finding-label">recoverable under base-case retention improvement</div>
-          </div>
+          <div class="finding"><div class="finding-val">3 changes</div><div class="finding-label">sequenced by technical dependency, not just impact</div></div>
+          <div class="finding"><div class="finding-val">Contact Success Rate</div><div class="finding-label">proposed as the primary leading metric</div></div>
+          <div class="finding"><div class="finding-val">4-part plan</div><div class="finding-label">interviews, internal data, A/B test, trade-off check</div></div>
+          <div class="finding"><div class="finding-val">1 trade-off</div><div class="finding-label">named and designed around before shipping</div></div>
+        </div>
+        <div class="project-decision">
+          <span class="dlabel">DECISION</span>
+          <p>Prioritize better candidates first rather than remove weaker ones — protects visible marketplace supply while the reachability signal gets validated against real contact-success data.</p>
         </div>
         <div class="project-bottom">
-          <p class="project-note">
-            <strong>Finding:</strong> Retention spend on the lowest-value segment is ROI-negative
-            by definition. Platinum and Gold tiers are where it pays off.
-          </p>
-          <a class="github-link" href="https://github.com/Gowri-88/clv-retention-analytics" target="_blank">View on GitHub ↗</a>
+          <a class="proj-link" href="https://surf-music-932.notion.site/Gowri-Krishna-Product-Portfolio-3b7a06cfea80806387acd792d78c615b" target="_blank">Read the case study ↗</a>
         </div>
       </div>
 
-      <!-- 4 -->
+      <!-- GA4 -->
       <div class="project reveal">
         <div class="project-meta">
-          <span class="project-num">04</span>
+          <span class="project-kind">Funnel Analysis</span>
           <div class="project-tags">
-            <span class="tag">SQL</span>
+            <span class="tag">SQL (BigQuery)</span>
             <span class="tag">Power BI</span>
           </div>
         </div>
-        <h3 class="project-title">Transaction Fraud Risk Intelligence</h3>
+        <h3 class="project-title">E-Commerce Checkout Funnel &amp; Revenue Recovery</h3>
         <p class="project-desc">
-          Built a rule-based fraud risk scoring system on the BankSim dataset using SQL
-          feature engineering — velocity signals, amount deviation from customer baseline,
-          and category fraud rates. Scored and tiered 21K transactions; evaluated model
-          performance entirely in SQL. Results presented in a 4-page Power BI dashboard.
+          A 38% payment-to-purchase drop-off across 270K users had an obvious suspect:
+          mobile checkout. Reconstructed a 6-stage funnel from 4.3M GA4 events to test
+          that assumption directly, rather than accept it.
         </p>
         <div class="project-findings">
-          <div class="finding">
-            <div class="finding-val" data-count="55.8" data-suffix="%">55.8%</div>
-            <div class="finding-label">fraud capture rate</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val" data-count="86" data-suffix="%">86%</div>
-            <div class="finding-label">of preventable fraud loss in the High Risk tier</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val">$135K</div>
-            <div class="finding-label">net benefit after review cost</div>
-          </div>
-          <div class="finding">
-            <div class="finding-val">5959%</div>
-            <div class="finding-label">ROI on fraud review operations</div>
-          </div>
+          <div class="finding"><div class="finding-val">38%</div><div class="finding-label">payment-to-purchase drop-off, the core bottleneck</div></div>
+          <div class="finding"><div class="finding-val">6.1–6.5%</div><div class="finding-label">conversion range across devices — friction ruled out</div></div>
+          <div class="finding"><div class="finding-val">5.3 pt gap</div><div class="finding-label">new (67.8%) vs. returning (73.1%) users</div></div>
+          <div class="finding"><div class="finding-val">~$9.5K</div><div class="finding-label">modeled 3-month recoverable revenue (+2.4%)</div></div>
+        </div>
+        <div class="project-decision">
+          <span class="dlabel">DECISION</span>
+          <p>The obvious hypothesis — mobile friction — didn't hold up against the data. Redirected the fix toward new-user checkout experience and proposed a guest-checkout A/B test instead.</p>
         </div>
         <div class="project-bottom">
-          <p class="project-note">
-            <strong>Note:</strong> Rule-based scoring with 27.7% precision on the High Risk tier —
-            false positive rate is documented and the tradeoff is discussed in the README.
-          </p>
-          <a class="github-link" href="https://github.com/Gowri-88" target="_blank">View on GitHub ↗</a>
+          <a class="proj-link" href="https://github.com/Gowri-88/ga4-ecommerce-product-analytics" target="_blank">View on GitHub ↗</a>
         </div>
       </div>
 
@@ -704,15 +485,14 @@
 
     <div class="exp-item reveal">
       <div class="exp-header">
-        <span class="exp-role">Data Analyst Intern</span>
-        <span class="exp-date">Feb 2026 – Apr 2026</span>
+        <span class="exp-role">Data Analyst Trainee — Unpaid Training Program</span>
+        <span class="exp-date">Feb 2026 – May 2026</span>
       </div>
       <p class="exp-org">Abacus Computer Centre · CDAC-affiliated</p>
       <ul class="exp-bullets">
-        <li>Analysed student enrollment, revenue, and retention data to identify trends and support course decisions</li>
-        <li>Built Power BI dashboards tracking student count, revenue, and dropout rate as live KPIs</li>
-        <li>Identified a 17% dropout rate and flagged low-performing courses for review</li>
-        <li>Automated weekly reporting in Excel, reducing manual work by 3–5 hours per week</li>
+        <li>Identified a 15% acquisition opportunity by analyzing enrollment sources and recommended focusing marketing efforts on higher-performing channels and student segments</li>
+        <li>Identified the largest enrollment drop-off between June and July around the school reopening period and recommended introducing school-focused courses and adjusting campaign timing to address seasonal demand</li>
+        <li>Analyzed course-level enrollment, retention, dropout, and revenue patterns to identify underperforming segments and recommend targeted follow-ups and course-level improvements</li>
       </ul>
     </div>
 
@@ -721,7 +501,7 @@
         <span class="exp-role">B.Tech in Computer Science</span>
         <span class="exp-date">2021 – 2025</span>
       </div>
-      <p class="exp-org">College of Engineering Kallooppara </p>
+      <p class="exp-org">College of Engineering Kallooppara · CGPA 7.35</p>
     </div>
 
   </div>
@@ -732,8 +512,8 @@
   <div class="wrap">
     <h2 class="section-title">Contact</h2>
     <p class="contact-bio reveal">
-      Looking for full-time data analyst roles — product analytics, business intelligence,
-      or anything where the work is close to a real business decision.
+      Looking for full-time Product Analyst or Associate Product Manager roles —
+      anywhere the work is turning "what happened" into "what to build next."
     </p>
     <div class="contact-grid reveal">
       <div class="contact-row">
@@ -752,6 +532,10 @@
         <span class="contact-label">GitHub</span>
         <a class="contact-val" href="https://github.com/Gowri-88" target="_blank">github.com/Gowri-88</a>
       </div>
+      <div class="contact-row">
+        <span class="contact-label">Case Studies</span>
+        <a class="contact-val" href="https://surf-music-932.notion.site/Gowri-Krishna-Product-Portfolio-3b7a06cfea80806387acd792d78c615b" target="_blank">Product Portfolio (Notion)</a>
+      </div>
     </div>
   </div>
 </section>
@@ -761,7 +545,6 @@
 </footer>
 
 <script>
-  /* ── CUSTOM CURSOR ── */
   const cursor = document.getElementById('cursor');
   const ring   = document.getElementById('cursor-ring');
   let mx = 0, my = 0, rx = 0, ry = 0;
@@ -781,7 +564,6 @@
   }
   animateRing();
 
-  /* ── SCROLL REVEAL ── */
   const reveals = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
@@ -793,7 +575,6 @@
   }, { threshold: 0.08 });
   reveals.forEach(el => revealObserver.observe(el));
 
-  /* ── ACTIVE NAV ── */
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   const navObserver = new IntersectionObserver((entries) => {
@@ -806,35 +587,6 @@
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(s => navObserver.observe(s));
-
-  /* ── ANIMATED COUNTERS ── */
-  function animateCount(el) {
-    const target = parseFloat(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1000;
-    const start = performance.now();
-    function update(now) {
-      const t = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - t, 3);
-      const val = (ease * target).toFixed(target % 1 === 0 ? 0 : 1);
-      el.textContent = val + suffix;
-      if (t < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-  }
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && entry.target.dataset.count) {
-        animateCount(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  document.querySelectorAll('.finding-val[data-count]').forEach(el => {
-    counterObserver.observe(el);
-  });
 </script>
 </body>
 </html>
